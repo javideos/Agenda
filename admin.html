@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel Javideos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<link rel="icon" href="icono.png">
+<meta name="theme-color" content="#020b14">
+<style>
+  .barra { position: sticky; bottom: 0; background: var(--fondo); padding: 12px 0 4px; border-top: 1px solid var(--linea); margin-top: 22px; }
+  .barra .btn { margin-top: 0; }
+  #estado { font-size: 13px; color: var(--suave); text-align: center; margin-top: 8px; min-height: 18px; }
+  .tarjeta { border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px; background: var(--superficie); }
+  .barra { background: var(--fondo); }
+  .interruptor i::after { background: var(--tinta); }
+  .check { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--tinta); font-size: 14px; }
+  .check input { width: auto; }
+  .editor-franja { border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px; margin-bottom: 10px; }
+  .editor-franja.on { border-color: var(--ocupado); background: var(--parcial); }
+  .editor-franja .cab { display: flex; justify-content: space-between; align-items: center; }
+  .editor-franja .cab span { color: var(--suave); font-size: 14px; }
+  .interruptor { position: relative; width: 50px; height: 30px; flex: none; }
+  .interruptor input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .interruptor i { position: absolute; inset: 0; background: var(--linea); border-radius: 30px; cursor: pointer; transition: .2s; }
+  .interruptor i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .interruptor input:checked + i { background: var(--ocupado); }
+  .interruptor input:checked + i::after { transform: translateX(20px); }
+  .editor-franja input[type=text] { margin-top: 10px; padding: 10px 12px; font-size: 15px; }
+  .acciones-dia { display: flex; gap: 10px; }
+  .acciones-dia .btn { margin-top: 12px; }
+  h3 { font-size: 15px; margin: 30px 0 10px; }
+  .proximos { list-style: none; padding: 0; }
+  .proximos li { padding: 12px 0; border-bottom: 1px solid var(--linea); cursor: pointer; font-size: 14px; }
+  .proximos li b { display: block; font-size: 15px; }
+  .proximos li b::first-letter { text-transform: uppercase; }
+  .proximos li span { color: var(--suave); }
+  .top-admin { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .top-admin .logo-texto { font-size: 18px; margin: 0; }
+  .salir { border: 0; background: none; color: var(--suave); cursor: pointer; font-size: 14px; }
+</style>
+</head>
+<body>
+<main class="contenedor">
+
+  <!-- Ingreso -->
+  <section id="ingreso">
+    <header class="cabecera">
+      <img class="logo" src="logo.jpg" alt="Logo de Javideos">
+      <div class="marca-nombre">JAVIDEOS</div>
+      <p>Panel de administración</p>
+    </header>
+    <form id="formIngreso" class="tarjeta">
+      <label for="iToken">Token de GitHub</label>
+      <input id="iToken" type="password" required autocomplete="off" placeholder="github_pat_…">
+      <div class="fila">
+        <div><label for="iOwner">Usuario</label><input id="iOwner" required></div>
+        <div><label for="iRepo">Repositorio</label><input id="iRepo" required></div>
+      </div>
+      <div class="fila">
+        <div><label for="iBranch">Rama</label><input id="iBranch" required></div>
+        <div><label for="iPath">Archivo</label><input id="iPath" required></div>
+      </div>
+      <label class="check"><input type="checkbox" id="iRecordar" checked> Recordar en este dispositivo</label>
+      <button class="btn" type="submit">Ingresar</button>
+      <p class="nota" id="errorIngreso"></p>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <section id="panel" hidden>
+    <div class="top-admin">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="logo.jpg" alt="" style="width:40px;height:40px;border-radius:50%">
+        <div class="logo-texto">JAVIDEOS · PANEL</div>
+      </div>
+      <button class="salir" id="salir">Salir</button>
+    </div>
+    <div id="calendario"></div>
+    <div class="leyenda">
+      <span><i class="l-libre"></i>Libre</span>
+      <span><i class="l-parcial"></i>Parcial</span>
+      <span><i class="l-lleno"></i>Ocupado</span>
+    </div>
+
+    <h3>Próximas fechas ocupadas</h3>
+    <ul class="proximos" id="proximos"></ul>
+
+    <div class="barra">
+      <button class="btn" id="guardar" disabled>Sin cambios</button>
+      <div id="estado"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="hoja">
+  <div class="hoja">
+    <div class="hoja-top">
+      <h2 id="tituloFecha"></h2>
+      <button class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+    </div>
+    <div id="editor"></div>
+    <div class="acciones-dia">
+      <button class="btn sec" id="liberarDia" type="button">Liberar día</button>
+      <button class="btn" id="aplicar" type="button">Listo</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="calendario.js"></script>
+<script>
+(function () {
+  const C = window.JAVIDEOS;
+  const $ = id => document.getElementById(id);
+  const CLAVE_LS = "javideos-admin";
+  let cfg = null, datos = { ocupados: {} }, sha = null, cambios = 0, diaActual = null, cal = null;
+
+  // ---------- utilidades base64 UTF-8 ----------
+  function aTexto(b64) {
+    const bin = atob(b64.replace(/\n/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function aB64(txt) {
+    const bytes = new TextEncoder().encode(txt);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  // ---------- GitHub ----------
+  const url = () => `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+  const cabeceras = () => ({ Authorization: `Bearer ${cfg.token}`, Accept: "application/vnd.github+json" });
+
+  async function leer() {
+    const r = await fetch(`${url()}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers: cabeceras(), cache: "no-store" });
+    if (r.status === 404) { sha = null; return { ocupados: {} }; }
+    if (r.status === 401) throw new Error("El token no es válido o venció.");
+    if (!r.ok) throw new Error(`GitHub respondió ${r.status}. Revisá usuario, repositorio y permisos del token.`);
+    const j = await r.json();
+    sha = j.sha;
+    const d = JSON.parse(aTexto(j.content));
+    if (!d.ocupados) d.ocupados = {};
+    return d;
+  }
+
+  async function guardar() {
+    const btn = $("guardar");
+    btn.disabled = true; btn.textContent = "Guardando…";
+    datos.actualizado = new Date().toISOString();
+    // ordenar fechas para que el archivo quede prolijo
+    const ord = {};
+    Object.keys(datos.ocupados).sort().forEach(k => { ord[k] = datos.ocupados[k]; });
+    datos.ocupados = ord;
+    const cuerpo = {
+      message: `Agenda: actualizar fechas ocupadas`,
+      content: aB64(JSON.stringify(datos, null, 2) + "\n"),
+      branch: cfg.branch
+    };
+    if (sha) cuerpo.sha = sha;
+    try {
+      const r = await fetch(url(), { method: "PUT", headers: { ...cabeceras(), "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
+      if (r.status === 409 || r.status === 422) throw new Error("El archivo cambió en GitHub mientras editabas. Recargá la página y volvé a marcar los cambios.");
+      if (r.status === 403 || r.status === 401) throw new Error("El token no tiene permiso de escritura en este repositorio.");
+      if (!r.ok) throw new Error(`Error ${r.status} al guardar.`);
+      const j = await r.json();
+      sha = j.content.sha;
+      cambios = 0;
+      estado(`Guardado ✓ ${new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })}`);
+    } catch (e) {
+      estado(e.message);
+    }
+    actualizarBoton();
+  }
+
+  // ---------- interfaz ----------
+  function estado(t) { $("estado").textContent = t; }
+  function actualizarBoton() {
+    const b = $("guardar");
+    b.disabled = cambios === 0;
+    b.textContent = cambios ? `Guardar cambios (${cambios})` : "Sin cambios";
+  }
+
+  function dibujarProximos() {
+    const h = Calendario.hoy();
+    const ks = Object.keys(datos.ocupados).filter(k => k >= h).sort();
+    $("proximos").innerHTML = ks.length ? ks.map(k => {
+      const dia = datos.ocupados[k];
+      const det = C.franjas.filter(f => f.id in dia)
+        .map(f => `${f.nombre}${dia[f.id] ? ": " + escapar(dia[f.id]) : ""}`).join(" · ");
+      return `<li data-k="${k}"><b>${Calendario.fechaLarga(k)}</b><span>${det}</span></li>`;
+    }).join("") : `<li style="cursor:default"><span>No hay fechas ocupadas próximas.</span></li>`;
+  }
+  function escapar(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  function redibujar() { cal.dibujar(); dibujarProximos(); actualizarBoton(); }
+
+  function abrirDia(k) {
+    diaActual = k;
+    const dia = datos.ocupados[k] || {};
+    $("tituloFecha").textContent = Calendario.fechaLarga(k);
+    $("editor").innerHTML = C.franjas.map(f => {
+      const on = f.id in dia;
+      return `<div class="editor-franja ${on ? "on" : ""}" data-f="${f.id}">
+        <div class="cab"><div><strong>${f.nombre}</strong><br><span>${f.horario}</span></div>
+          <label class="interruptor" style="margin:0"><input type="checkbox" ${on ? "checked" : ""}><i></i></label></div>
+        <input type="text" placeholder="Nota (ej: nombre del evento)" value="${on ? escapar(dia[f.id] || "") : ""}" ${on ? "" : "hidden"}>
+      </div>`;
+    }).join("");
+    $("hoja").showModal();
+  }
+
+  $("editor").addEventListener("change", e => {
+    if (e.target.type !== "checkbox") return;
+    const box = e.target.closest(".editor-franja");
+    const txt = box.querySelector("input[type=text]");
+    box.classList.toggle("on", e.target.checked);
+    txt.hidden = !e.target.checked;
+    if (e.target.checked) txt.focus();
+  });
+
+  function aplicarDia() {
+    const nuevo = {};
+    $("editor").querySelectorAll(".editor-franja").forEach(box => {
+      if (box.querySelector("input[type=checkbox]").checked)
+        nuevo[box.dataset.f] = box.querySelector("input[type=text]").value.trim() || "OCUPADO";
+    });
+    const antes = JSON.stringify(datos.ocupados[diaActual] || {});
+    if (Object.keys(nuevo).length) datos.ocupados[diaActual] = nuevo;
+    else delete datos.ocupados[diaActual];
+    if (JSON.stringify(datos.ocupados[diaActual] || {}) !== antes) { cambios++; estado("Tenés cambios sin guardar"); }
+    $("hoja").close();
+    redibujar();
+  }
+
+  $("aplicar").onclick = aplicarDia;
+  $("liberarDia").onclick = () => {
+    $("editor").querySelectorAll("input[type=checkbox]").forEach(c => { c.checked = false; c.dispatchEvent(new Event("change", { bubbles: true })); });
+    aplicarDia();
+  };
+  $("hoja").addEventListener("click", e => {
+    if (e.target === $("hoja") || e.target.closest("[data-cerrar]")) $("hoja").close();
+  });
+  $("proximos").addEventListener("click", e => { const li = e.target.closest("li[data-k]"); if (li) abrirDia(li.dataset.k); });
+  $("guardar").onclick = guardar;
+  window.addEventListener("beforeunload", e => { if (cambios) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---------- ingreso ----------
+  let guardado = {};
+  try { guardado = JSON.parse(localStorage.getItem(CLAVE_LS) || "{}"); } catch (e) {}
+  $("iToken").value = guardado.token || "";
+  $("iOwner").value = guardado.owner || C.github.owner;
+  $("iRepo").value = guardado.repo || C.github.repo;
+  $("iBranch").value = guardado.branch || C.github.branch;
+  $("iPath").value = guardado.path || C.github.path;
+
+  async function entrar() {
+    $("errorIngreso").textContent = "Conectando…";
+    try {
+      datos = await leer();
+      if ($("iRecordar").checked) { try { localStorage.setItem(CLAVE_LS, JSON.stringify(cfg)); } catch (e) {} }
+      $("ingreso").hidden = true; $("panel").hidden = false;
+      if (!cal) cal = Calendario.crear({ raiz: $("calendario"), datos: () => datos, alClick: abrirDia, permitirPasado: true });
+      redibujar();
+      estado(sha ? "Conectado a GitHub" : "El archivo no existe todavía: se va a crear al guardar");
+    } catch (e) {
+      $("errorIngreso").textContent = e.message;
+    }
+  }
+
+  $("formIngreso").addEventListener("submit", e => {
+    e.preventDefault();
+    cfg = {
+      token: $("iToken").value.trim(), owner: $("iOwner").value.trim(), repo: $("iRepo").value.trim(),
+      branch: $("iBranch").value.trim(), path: $("iPath").value.trim()
+    };
+    entrar();
+  });
+
+  $("salir").onclick = () => {
+    if (cambios && !confirm("Tenés cambios sin guardar. ¿Salir igual?")) return;
+    cambios = 0;
+    try { localStorage.removeItem(CLAVE_LS); } catch (e) {}
+    location.reload();
+  };
+
+  if (guardado.token && guardado.owner && guardado.repo) { cfg = guardado; entrar(); }
+})();
+</script>
+</body>
+</html>

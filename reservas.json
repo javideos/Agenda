@@ -1,0 +1,10 @@
+{
+  "ocupados": {
+    "2026-12-11": { "manana": "PIZZA BONZI", "tarde": "PIZZA BONZI", "noche": "CRIMEN EN TEATRO PREMIER" },
+    "2026-12-12": { "manana": "OCUPADO", "noche": "SOCIAL DE SALSA EN BAILAMOS" },
+    "2026-12-19": { "noche": "ENTREGA DE DIPLOMAS EN BAILAMOS" },
+    "2026-12-24": { "manana": "NOCHE BUENA", "tarde": "NOCHE BUENA", "noche": "NOCHE BUENA" },
+    "2026-12-25": { "manana": "NAVIDAD", "tarde": "NAVIDAD" },
+    "2026-12-31": { "tarde": "FIN DE AÑO", "noche": "FIN DE AÑO" }
+  }
+}

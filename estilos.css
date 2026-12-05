@@ -1,0 +1,148 @@
+/* ============================================================
+   COLORES DE MARCA JAVIDEOS (tomados del logo)
+   ============================================================ */
+:root {
+  --fondo: #020b14;      /* azul noche del fondo del logo */
+  --superficie: #0a1828; /* hojas y tarjetas */
+  --marca: #3a72ad;      /* azul del aro (más luminoso para botones) */
+  --aro: #26507a;        /* azul del aro, tal cual */
+  --violeta: #47375b;    /* sombras violetas del logo */
+  --tinta: #e9eef5;
+  --suave: #7d8ea3;
+  --linea: #16283c;
+  --libre: #0c1a2b;      /* fondo de día libre */
+  --ocupado: #d59572;    /* tono piel del logo: día / franja ocupada */
+  --parcial: #2a1f33;    /* violeta oscuro: día con alguna franja ocupada */
+  --radio: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+  min-height: 100vh;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+.contenedor { max-width: 520px; margin: 0 auto; padding: 28px 16px 48px; }
+
+/* Encabezado */
+.cabecera { text-align: center; margin-bottom: 28px; }
+.logo {
+  width: 132px; height: 132px; border-radius: 50%; display: block; margin: 0 auto 14px;
+  box-shadow: 0 0 0 1px var(--linea), 0 10px 40px rgba(58,114,173,.18);
+}
+.logo-texto { font-weight: 800; letter-spacing: .14em; font-size: 26px; color: var(--tinta); margin-bottom: 10px; }
+.marca-nombre { font-weight: 800; letter-spacing: .22em; font-size: 22px; margin-bottom: 6px; }
+.cabecera p { color: var(--suave); font-size: 15px; }
+
+/* Instagram */
+.ig {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid var(--linea);
+  color: var(--tinta); text-decoration: none; font-size: 14px; font-weight: 600;
+  transition: border-color .15s ease, background .15s ease;
+}
+.ig:hover { border-color: var(--marca); background: var(--libre); }
+.ig svg { width: 18px; height: 18px; flex: none; }
+.ig-cta {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px;
+  padding: 15px; border-radius: var(--radio); text-decoration: none; color: var(--tinta);
+  background: linear-gradient(135deg, var(--aro), var(--violeta)); font-weight: 700; font-size: 15px;
+}
+.ig-cta svg { width: 20px; height: 20px; }
+.ig-cta small { display: block; font-weight: 400; opacity: .75; font-size: 12px; }
+
+/* Leyenda */
+.leyenda { display: flex; justify-content: center; gap: 18px; font-size: 13px; color: var(--suave); margin: 18px 0 0; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.leyenda i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.leyenda .l-libre { background: var(--libre); border: 1px solid var(--linea); }
+.leyenda .l-parcial { background: var(--parcial); border: 1px solid var(--ocupado); }
+.leyenda .l-lleno { background: var(--ocupado); }
+
+/* Calendario */
+.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+.nav-btn {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--linea);
+  background: transparent; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.nav-btn:disabled { opacity: .25; cursor: default; }
+.cal-select {
+  appearance: none; -webkit-appearance: none; border: 0; background: transparent;
+  font-size: 20px; font-weight: 700; text-align: center; text-align-last: center;
+  cursor: pointer; padding: 6px 10px; color: var(--tinta);
+}
+.cal-semana, .cal-grilla { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-semana { margin-bottom: 6px; }
+.cal-semana span { text-align: center; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; }
+.dia {
+  aspect-ratio: 1; border: 0; border-radius: 12px; background: var(--libre);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  cursor: pointer; transition: transform .12s ease;
+}
+.dia:active { transform: scale(.94); }
+.dia.vacio { background: transparent; }
+.dia .num { font-size: 16px; font-weight: 600; }
+.dia .puntos { display: flex; gap: 3px; }
+.dia .puntos i { width: 6px; height: 3px; border-radius: 2px; background: var(--linea); }
+.dia .puntos i.oc { background: var(--ocupado); }
+.dia.parcial { background: var(--parcial); }
+.dia.lleno { background: var(--ocupado); color: var(--fondo); }
+.dia.lleno .puntos i { background: rgba(2,11,20,.4); }
+.dia.hoy { box-shadow: inset 0 0 0 2px var(--marca); }
+.dia.pasado { opacity: .3; cursor: default; }
+
+/* Hoja / diálogo */
+dialog {
+  border: 0; padding: 0; width: 100%; max-width: 520px; border-radius: 22px 22px 0 0;
+  margin: auto auto 0; background: var(--superficie); color: var(--tinta);
+  border-top: 1px solid var(--linea);
+  max-height: 92vh;
+}
+@media (min-width: 600px) { dialog { border-radius: 22px; margin: auto; } }
+dialog::backdrop { background: rgba(0,4,10,.7); }
+input[type=time]::-webkit-calendar-picker-indicator { filter: invert(.8); }
+:root { color-scheme: dark; }
+.hoja { padding: 22px 18px 26px; }
+.hoja-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+.hoja-top h2 { font-size: 19px; line-height: 1.3; }
+.hoja-top h2::first-letter { text-transform: uppercase; }
+.hoja-top small { display: block; color: var(--suave); font-weight: 400; font-size: 14px; margin-top: 2px; }
+.cerrar { border: 0; background: var(--libre); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; flex: none; }
+
+.franja {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 16px; border-radius: var(--radio); border: 1px solid var(--linea);
+  background: transparent; cursor: pointer; margin-bottom: 10px; text-align: left;
+}
+.franja strong { display: block; font-size: 16px; }
+.franja span { color: var(--suave); font-size: 14px; }
+.franja .estado { font-size: 13px; font-weight: 600; color: #7fa9d6; }
+.franja:not(:disabled):hover { border-color: var(--marca); }
+.franja:disabled { cursor: default; background: var(--parcial); border-color: transparent; }
+.franja:disabled .estado { color: var(--ocupado); }
+
+/* Formularios */
+label { display: block; font-size: 13px; color: var(--suave); margin: 14px 0 6px; }
+input, textarea, select.campo {
+  width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--linea);
+  background: var(--libre); font-size: 16px; outline: none;
+}
+input:focus, textarea:focus { border-color: var(--marca); }
+textarea { resize: vertical; min-height: 90px; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  width: 100%; margin-top: 20px; padding: 15px; border-radius: var(--radio); border: 0;
+  background: var(--marca); color: #fff; font-weight: 700; font-size: 16px; cursor: pointer;
+}
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.sec { background: transparent; color: var(--tinta); border: 1px solid var(--linea); }
+.volver { border: 0; background: none; color: var(--suave); cursor: pointer; padding: 0; font-size: 14px; margin-bottom: 6px; }
+.nota { font-size: 13px; color: var(--suave); margin-top: 12px; text-align: center; }
+
+.pie { text-align: center; color: var(--suave); font-size: 12px; margin-top: 34px; }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--tinta); }
+.cal-select option { background: var(--superficie); color: var(--tinta); }

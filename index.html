@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Javideos</title>
+<meta name="description" content="Consultá fechas libres y reservá a Javideos para tu evento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+<meta name="theme-color" content="#020b14">
+<meta property="og:title" content="Agenda Javideos">
+<meta property="og:description" content="Consultá fechas libres y reservá a Javideos para tu evento.">
+<meta property="og:image" content="logo.jpg">
+</head>
+<body>
+<main class="contenedor">
+  <header class="cabecera">
+    <img class="logo" src="logo.jpg" alt="Logo de Javideos">
+    <div class="marca-nombre">JAVIDEOS</div>
+    <p>Elegí una fecha para reservar tu evento</p>
+    <a class="ig" href="https://www.instagram.com/javideos.ok/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @javideos.ok
+    </a>
+  </header>
+
+  <section id="calendario"></section>
+
+  <div class="leyenda">
+    <span><i class="l-libre"></i>Libre</span>
+    <span><i class="l-parcial"></i>Parcial</span>
+    <span><i class="l-lleno"></i>Ocupado</span>
+  </div>
+
+  <a class="ig-cta" href="https://www.instagram.com/javideos.ok/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    <span>Mirá mis trabajos en Instagram<small>@javideos.ok</small></span>
+  </a>
+
+  <p class="pie"><a href="https://www.instagram.com/javideos.ok/" target="_blank" rel="noopener">© Javideos · @javideos.ok</a></p>
+</main>
+
+<dialog id="hoja">
+  <div class="hoja">
+    <!-- Paso 1: franjas -->
+    <div id="paso1">
+      <div class="hoja-top">
+        <h2 id="tituloFecha"></h2>
+        <button class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <div id="franjas"></div>
+    </div>
+
+    <!-- Paso 2: formulario -->
+    <form id="paso2" hidden>
+      <button type="button" class="volver" id="volver">‹ Cambiar horario</button>
+      <div class="hoja-top">
+        <h2><span id="tituloFecha2"></span><small id="tituloFranja"></small></h2>
+        <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <label for="fNombre">Tu nombre</label>
+      <input id="fNombre" required autocomplete="name">
+      <label for="fEvento">¿De qué se trata el evento?</label>
+      <textarea id="fEvento" required placeholder="Ej: cumpleaños de 15, cobertura de show, video para mi local…"></textarea>
+      <div class="fila">
+        <div><label for="fDesde">Desde</label><input id="fDesde" type="time" required></div>
+        <div><label for="fHasta">Hasta</label><input id="fHasta" type="time" required></div>
+      </div>
+      <label for="fLugar">Lugar (opcional)</label>
+      <input id="fLugar" placeholder="Dirección o nombre del salón">
+      <button class="btn" type="submit">Enviar solicitud por WhatsApp</button>
+      <p class="nota">La fecha queda reservada cuando te confirmamos por WhatsApp.</p>
+    </form>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="calendario.js"></script>
+<script>
+(function () {
+  const C = window.JAVIDEOS;
+  const $ = id => document.getElementById(id);
+  const hoja = $("hoja");
+  let datos = { ocupados: {} };
+  let sel = { k: null, franja: null };
+
+  async function cargar() {
+    const g = C.github;
+    const intentos = [];
+    if (g.owner && g.repo) {
+      intentos.push(() => fetch(
+        `https://api.github.com/repos/${g.owner}/${g.repo}/contents/${g.path}?ref=${g.branch}`,
+        { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" }));
+    }
+    intentos.push(() => fetch(`${g.path}?t=${Date.now()}`, { cache: "no-store" }));
+    for (const intento of intentos) {
+      try { const r = await intento(); if (r.ok) return await r.json(); } catch (e) {}
+    }
+    return C.datosIniciales || { ocupados: {} };
+  }
+
+  function abrirDia(k) {
+    sel.k = k;
+    const oc = Calendario.ocupadasDe(datos, k);
+    $("tituloFecha").textContent = Calendario.fechaLarga(k);
+    $("franjas").innerHTML = C.franjas.map(f => {
+      const ocupada = oc.includes(f.id);
+      return `<button class="franja" data-f="${f.id}" ${ocupada ? "disabled" : ""}>
+        <div><strong>${f.nombre}</strong><span>${f.horario}</span></div>
+        <span class="estado">${ocupada ? "Ocupado" : "Reservar ›"}</span></button>`;
+    }).join("");
+    $("paso1").hidden = false; $("paso2").hidden = true;
+    hoja.showModal();
+  }
+
+  $("franjas").addEventListener("click", e => {
+    const b = e.target.closest(".franja");
+    if (!b || b.disabled) return;
+    const f = C.franjas.find(x => x.id === b.dataset.f);
+    sel.franja = f;
+    $("tituloFecha2").textContent = Calendario.fechaLarga(sel.k);
+    $("tituloFranja").textContent = `${f.nombre} · ${f.horario}`;
+    $("fDesde").value = f.inicio; $("fHasta").value = f.fin;
+    $("paso1").hidden = true; $("paso2").hidden = false;
+    $("fNombre").focus();
+  });
+
+  $("volver").onclick = () => { $("paso2").hidden = true; $("paso1").hidden = false; };
+  hoja.addEventListener("click", e => {
+    if (e.target === hoja || e.target.closest("[data-cerrar]")) hoja.close();
+  });
+
+  $("paso2").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = sel.franja;
+    const lugar = $("fLugar").value.trim();
+    const msg = [
+      "¡Hola Javi! Quiero reservar una fecha 🎬",
+      "",
+      `📅 Fecha: ${Calendario.fechaLarga(sel.k)}`,
+      `🕒 Franja: ${f.nombre} (${f.horario})`,
+      `⏰ Horario exacto: ${$("fDesde").value} a ${$("fHasta").value} h`,
+      `👤 Nombre: ${$("fNombre").value.trim()}`,
+      lugar ? `📍 Lugar: ${lugar}` : null,
+      `📝 Evento: ${$("fEvento").value.trim()}`
+    ].filter(l => l !== null).join("\n");
+    hoja.close();
+    window.location.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+  });
+
+  const cal = Calendario.crear({ raiz: $("calendario"), datos: () => datos, alClick: abrirDia });
+  cargar().then(d => { datos = d && d.ocupados ? d : { ocupados: {} }; cal.dibujar(); });
+})();
+</script>
+</body>
+</html>
