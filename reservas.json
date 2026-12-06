@@ -1,10 +1,44 @@
 {
   "ocupados": {
-    "2026-12-11": { "manana": "PIZZA BONZI", "tarde": "PIZZA BONZI", "noche": "CRIMEN EN TEATRO PREMIER" },
-    "2026-12-12": { "manana": "OCUPADO", "noche": "SOCIAL DE SALSA EN BAILAMOS" },
-    "2026-12-19": { "noche": "ENTREGA DE DIPLOMAS EN BAILAMOS" },
-    "2026-12-24": { "manana": "NOCHE BUENA", "tarde": "NOCHE BUENA", "noche": "NOCHE BUENA" },
-    "2026-12-25": { "manana": "NAVIDAD", "tarde": "NAVIDAD" },
-    "2026-12-31": { "tarde": "FIN DE AÑO", "noche": "FIN DE AÑO" }
-  }
+    "2026-12-06": {
+      "tarde": "OCUPADO"
+    },
+    "2026-12-11": {
+      "manana": "PIZZA BONZI",
+      "tarde": "PIZZA BONZI"
+    },
+    "2026-12-12": {
+      "manana": "OCUPADO",
+      "noche": "SOCIAL DE SALSA EN BAILAMOS"
+    },
+    "2026-12-15": {
+      "tarde": "OCUPADO"
+    },
+    "2026-12-19": {
+      "noche": "ENTREGA DE DIPLOMAS EN BAILAMOS"
+    },
+    "2026-12-20": {
+      "manana": "OCUPADO",
+      "tarde": "OCUPADO"
+    },
+    "2026-12-24": {
+      "manana": "NOCHE BUENA",
+      "tarde": "NOCHE BUENA",
+      "noche": "NOCHE BUENA"
+    },
+    "2026-12-25": {
+      "manana": "NAVIDAD",
+      "tarde": "NAVIDAD"
+    },
+    "2026-12-27": {
+      "manana": "OCUPADO",
+      "tarde": "OCUPADO",
+      "noche": "OCUPADO"
+    },
+    "2026-12-31": {
+      "tarde": "FIN DE AÑO",
+      "noche": "FIN DE AÑO"
+    }
+  },
+  "actualizado": "2026-12-06T00:43:32.473Z"
 }
