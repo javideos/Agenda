@@ -7,7 +7,7 @@
       "noche": "OCUPADO"
     },
     "2026-12-09": {
-      "noche": "OCUPADO"
+      "noche": "BOX"
     },
     "2026-12-11": {
       "manana": "PIZZA BONZI",
@@ -19,29 +19,31 @@
       "noche": "SOCIAL DE SALSA EN BAILAMOS"
     },
     "2026-12-14": {
-      "noche": "OCUPADO"
+      "noche": "BOX"
     },
     "2026-12-15": {
-      "tarde": "OCUPADO"
+      "tarde": "CONTRATO GONZA"
     },
     "2026-12-16": {
-      "noche": "OCUPADO"
+      "noche": "BOX"
     },
     "2026-12-18": {
-      "noche": "OCUPADO"
+      "noche": "BOX"
     },
     "2026-12-19": {
+      "manana": "ABUELA",
       "noche": "ENTREGA DE DIPLOMAS EN BAILAMOS"
     },
     "2026-12-20": {
-      "manana": "OCUPADO",
-      "tarde": "OCUPADO"
+      "manana": "ABUELA",
+      "tarde": "ABUELA"
     },
     "2026-12-21": {
-      "noche": "OCUPADO"
+      "noche": "BOX"
     },
     "2026-12-23": {
-      "noche": "OCUPADO"
+      "manana": "PERICIAS",
+      "noche": "BOX"
     },
     "2026-12-24": {
       "manana": "NOCHE BUENA",
@@ -62,5 +64,5 @@
       "noche": "FIN DE AÑO"
     }
   },
-  "actualizado": "2026-12-07T04:32:19.153Z"
+  "actualizado": "2026-12-08T13:17:01.742Z"
 }
