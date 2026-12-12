@@ -31,15 +31,18 @@
       "manana": "Panaderia La Europea"
     },
     "2026-12-18": {
-      "noche": "BOX"
+      "manana": "TIGRE",
+      "tarde": "NAGU",
+      "noche": "NAGU"
     },
     "2026-12-19": {
-      "manana": "ABUELA",
+      "manana": "ABUELA, NAGU",
+      "tarde": "ABUELA, NAGU",
       "noche": "ENTREGA DE DIPLOMAS EN BAILAMOS"
     },
     "2026-12-20": {
       "manana": "ABUELA",
-      "tarde": "ABUELA"
+      "tarde": "TIGRE"
     },
     "2026-12-21": {
       "noche": "BOX"
@@ -67,5 +70,5 @@
       "noche": "FIN DE AÑO"
     }
   },
-  "actualizado": "2026-12-11T00:10:33.923Z"
+  "actualizado": "2026-12-12T13:40:17.118Z"
 }
