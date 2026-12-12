@@ -16,7 +16,12 @@
     },
     "2026-12-12": {
       "manana": "OCUPADO",
+      "tarde": "ABUELA",
       "noche": "SOCIAL DE SALSA EN BAILAMOS"
+    },
+    "2026-12-13": {
+      "manana": "DESCANSO",
+      "tarde": "ABUELA DUCHA?"
     },
     "2026-12-14": {
       "noche": "BOX"
@@ -31,18 +36,19 @@
       "manana": "Panaderia La Europea"
     },
     "2026-12-18": {
-      "manana": "TIGRE",
+      "manana": "CONCIERTO NAGU TIGRE",
       "tarde": "NAGU",
       "noche": "NAGU"
     },
     "2026-12-19": {
-      "manana": "ABUELA, NAGU",
-      "tarde": "ABUELA, NAGU",
+      "manana": "CASA",
+      "tarde": "ABUELA, LLEVAR A NAGU A TIGRE",
       "noche": "ENTREGA DE DIPLOMAS EN BAILAMOS"
     },
     "2026-12-20": {
-      "manana": "ABUELA",
-      "tarde": "TIGRE"
+      "manana": "QUINTA DESPEDIDA TORO",
+      "tarde": "QUINTA DESPEDIDA TORO",
+      "noche": "QUINTA DESPEDIDA TORO"
     },
     "2026-12-21": {
       "noche": "BOX"
@@ -61,14 +67,14 @@
       "tarde": "NAVIDAD"
     },
     "2026-12-27": {
-      "manana": "OCUPADO",
-      "tarde": "OCUPADO",
-      "noche": "OCUPADO"
+      "manana": "QUINTA SALSERA",
+      "tarde": "QUINTA SALSERA",
+      "noche": "QUINTA SALSERA"
     },
     "2026-12-31": {
       "tarde": "FIN DE AÑO",
       "noche": "FIN DE AÑO"
     }
   },
-  "actualizado": "2026-12-12T13:40:17.118Z"
+  "actualizado": "2026-12-12T14:04:17.888Z"
 }
