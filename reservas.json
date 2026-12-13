@@ -24,10 +24,12 @@
       "tarde": "ABUELA DUCHA?"
     },
     "2026-12-14": {
+      "tarde": "CASA GONZA",
       "noche": "BOX"
     },
     "2026-12-15": {
-      "tarde": "CONTRATO GONZA"
+      "manana": "CHARLA PABLO CH",
+      "tarde": "CHARLA PABLO CH"
     },
     "2026-12-16": {
       "noche": "BOX"
@@ -51,6 +53,7 @@
       "noche": "QUINTA DESPEDIDA TORO"
     },
     "2026-12-21": {
+      "manana": "DESCANSO",
       "noche": "BOX"
     },
     "2026-12-23": {
@@ -76,5 +79,5 @@
       "noche": "FIN DE AÑO"
     }
   },
-  "actualizado": "2026-12-12T14:04:17.888Z"
+  "actualizado": "2026-12-13T00:12:17.706Z"
 }
