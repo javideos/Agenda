@@ -35,11 +35,12 @@
     "2026-12-16": {
       "manana": "Ducha Abuela Ediciónes: Bonzi, Toro",
       "tarde": "GUIONES LA EUROPEA + GONZA",
-      "noche": "BOX"
+      "noche": "Cobrar Bonzi + Boxeo"
     },
     "2026-12-17": {
       "manana": "Panaderia La Europea",
-      "tarde": "Edición La europea"
+      "tarde": "Edición La europea",
+      "noche": "OCUPADO"
     },
     "2026-12-18": {
       "manana": "CONCIERTO NAGU TIGRE",
@@ -83,5 +84,5 @@
       "noche": "FIN DE AÑO"
     }
   },
-  "actualizado": "2026-12-16T04:05:11.076Z"
+  "actualizado": "2026-12-16T04:06:21.851Z"
 }
