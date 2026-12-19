@@ -58,8 +58,12 @@
       "noche": "QUINTA DESPEDIDA TORO"
     },
     "2026-12-21": {
-      "manana": "DESCANSO",
+      "manana": "ALMUERZO MAMÁ",
+      "tarde": "SIESTA",
       "noche": "BOX"
+    },
+    "2026-12-22": {
+      "manana": "ABU + EDICIÓN"
     },
     "2026-12-23": {
       "manana": "PERICIAS",
@@ -84,5 +88,5 @@
       "noche": "FIN DE AÑO"
     }
   },
-  "actualizado": "2026-12-18T00:01:23.756Z"
+  "actualizado": "2026-12-19T15:42:41.978Z"
 }
