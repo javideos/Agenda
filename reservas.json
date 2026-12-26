@@ -78,6 +78,11 @@
       "manana": "NAVIDAD",
       "tarde": "NAVIDAD"
     },
+    "2026-12-26": {
+      "manana": "OCUPADO",
+      "tarde": "OCUPADO",
+      "noche": "OCUPADO"
+    },
     "2026-12-27": {
       "manana": "QUINTA SALSERA",
       "tarde": "QUINTA SALSERA",
@@ -85,16 +90,22 @@
     },
     "2026-12-28": {
       "manana": "MOON SWEET",
-      "tarde": "OCUPADO"
+      "tarde": "MOON SWEET"
     },
     "2026-12-31": {
       "tarde": "FIN DE AÑO",
       "noche": "FIN DE AÑO"
     },
+    "2027-01-01": {
+      "manana": "AÑO NUEVO",
+      "tarde": "AÑO NUEVO",
+      "noche": "AÑO NUEVO"
+    },
     "2027-01-06": {
+      "manana": "OCUPADO",
       "tarde": "Lucidación",
       "noche": "Lucidación"
     }
   },
-  "actualizado": "2026-12-26T23:51:12.652Z"
+  "actualizado": "2026-12-26T23:52:56.772Z"
 }
