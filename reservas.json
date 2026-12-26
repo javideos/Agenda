@@ -83,10 +83,18 @@
       "tarde": "QUINTA SALSERA",
       "noche": "QUINTA SALSERA"
     },
+    "2026-12-28": {
+      "manana": "MOON SWEET",
+      "tarde": "OCUPADO"
+    },
     "2026-12-31": {
       "tarde": "FIN DE AÑO",
       "noche": "FIN DE AÑO"
+    },
+    "2027-01-06": {
+      "tarde": "Lucidación",
+      "noche": "Lucidación"
     }
   },
-  "actualizado": "2026-12-19T15:42:41.978Z"
+  "actualizado": "2026-12-26T23:51:12.652Z"
 }
