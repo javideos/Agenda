@@ -104,8 +104,12 @@
     },
     "2027-01-01": {
       "manana": "AÑO NUEVO",
-      "tarde": "AÑO NUEVO",
-      "noche": "AÑO NUEVO"
+      "tarde": "BAILAMOS?",
+      "noche": "BAILAMOS?"
+    },
+    "2027-01-04": {
+      "manana": "MOON SWEET + PARRILLA",
+      "tarde": "ALMUERZO + EDICIÓN"
     },
     "2027-01-06": {
       "manana": "OCUPADO",
@@ -113,5 +117,5 @@
       "noche": "Lucidación"
     }
   },
-  "actualizado": "2026-12-30T05:52:04.823Z"
+  "actualizado": "2026-12-30T05:54:30.759Z"
 }
