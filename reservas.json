@@ -92,7 +92,13 @@
       "manana": "MOON SWEET",
       "tarde": "MOON SWEET"
     },
+    "2026-12-30": {
+      "manana": "EDICIÓN MOON SWEET",
+      "tarde": "TABLAS Y PICADAS",
+      "noche": "CLUB CUBA"
+    },
     "2026-12-31": {
+      "manana": "SI ADRI TRABAJA PIZZA BONZI",
       "tarde": "FIN DE AÑO",
       "noche": "FIN DE AÑO"
     },
@@ -107,5 +113,5 @@
       "noche": "Lucidación"
     }
   },
-  "actualizado": "2026-12-26T23:52:56.772Z"
+  "actualizado": "2026-12-30T05:52:04.823Z"
 }
